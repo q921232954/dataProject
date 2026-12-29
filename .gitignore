@@ -65,20 +65,20 @@ logs/
 tmp/
 
 # AutoDL environment, imported dependencies and runtime data
-/modelPrj/bin/
-/modelPrj/src/
-/modelPrj/collector/vendor/
-/modelPrj/metadata/verified.json
-/modelPrj/review/demo/
-/modelPrj/review/history/
-/modelPrj/review/pid
-/modelPrj/review/start.lock
-/modelPrj/live/key*
-/modelPrj/live/pass*
-/modelPrj/live/db/
-/modelPrj/live/tsdb/
-/modelPrj/live/prom/
-/modelPrj/live/graf/
-/modelPrj/live/backup-*/
-/modelPrj/live/before-*/
-/modelPrj/live/*.tmp
+/bin/
+/src/
+/collector/vendor/
+/metadata/verified.json
+/review/demo/
+/review/history/
+/review/pid
+/review/start.lock
+/live/key*
+/live/pass*
+/live/db/
+/live/tsdb/
+/live/prom/
+/live/graf/
+/live/backup-*/
+/live/before-*/
+/live/*.tmp
