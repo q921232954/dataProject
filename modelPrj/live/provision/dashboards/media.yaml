@@ -1,0 +1,6 @@
+apiVersion: 1
+providers:
+  - name: media
+    type: file
+    options:
+      path: /root/autodl-tmp/modelPrj/live/boards

@@ -1,0 +1,1370 @@
+{
+  "apiVersion": 1,
+  "groups": [
+    {
+      "orgId": 1,
+      "name": "Media health",
+      "folder": "Media alerts",
+      "interval": "10s",
+      "rules": [
+        {
+          "uid": "media-gpu-mem-warning",
+          "title": "GPU 显存使用率 (%) · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "100 * media_gpu_mib / media_gpu_total_mib",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 85",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "13",
+            "summary": "GPU 显存使用率 (%) · warning",
+            "description": "GPU 显存使用率 (%) ≥ 85 警告，≥ 95 严重，持续 2m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-gpu-mem-critical",
+          "title": "GPU 显存使用率 (%) · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "100 * media_gpu_mib / media_gpu_total_mib",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 95",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "13",
+            "summary": "GPU 显存使用率 (%) · critical",
+            "description": "GPU 显存使用率 (%) ≥ 85 警告，≥ 95 严重，持续 2m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-gpu-temp-warning",
+          "title": "GPU 温度 (°C) · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "media_gpu_celsius",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 80",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "4",
+            "summary": "GPU 温度 (°C) · warning",
+            "description": "GPU 温度 (°C) ≥ 80 警告，≥ 85 严重，持续 2m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-gpu-temp-critical",
+          "title": "GPU 温度 (°C) · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "media_gpu_celsius",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 85",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "4",
+            "summary": "GPU 温度 (°C) · critical",
+            "description": "GPU 温度 (°C) ≥ 80 警告，≥ 85 严重，持续 2m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-cpu-warning",
+          "title": "CPU 使用率 (%) · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "media_cpu_percent",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 80",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "14",
+            "summary": "CPU 使用率 (%) · warning",
+            "description": "CPU 使用率 (%) ≥ 80 警告，≥ 95 严重，持续 5m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-cpu-critical",
+          "title": "CPU 使用率 (%) · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "media_cpu_percent",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 95",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "14",
+            "summary": "CPU 使用率 (%) · critical",
+            "description": "CPU 使用率 (%) ≥ 80 警告，≥ 95 严重，持续 5m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-ram-warning",
+          "title": "内存使用率 (%) · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "media_ram_percent",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 80",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "15",
+            "summary": "内存使用率 (%) · warning",
+            "description": "内存使用率 (%) ≥ 80 警告，≥ 90 严重，持续 5m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-ram-critical",
+          "title": "内存使用率 (%) · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "media_ram_percent",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 90",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "15",
+            "summary": "内存使用率 (%) · critical",
+            "description": "内存使用率 (%) ≥ 80 警告，≥ 90 严重，持续 5m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-disk-warning",
+          "title": "数据盘使用率 (%) · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "media_disk_percent",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 80",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "16",
+            "summary": "数据盘使用率 (%) · warning",
+            "description": "数据盘使用率 (%) ≥ 80 警告，≥ 90 严重，持续 5m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-disk-critical",
+          "title": "数据盘使用率 (%) · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "media_disk_percent",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 90",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "5m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "16",
+            "summary": "数据盘使用率 (%) · critical",
+            "description": "数据盘使用率 (%) ≥ 80 警告，≥ 90 严重，持续 5m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-api-error-warning",
+          "title": "API 错误率 (%) · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "((100 * rate(media_requests_total{status=\"error\"}[5m]) / on(model) clamp_min(sum by(model)(rate(media_requests_total[5m])),0.000001)) and on(model) (sum by(model) (((max_over_time(media_requests_total[5m]) - min_over_time(media_requests_total[5m])) unless (resets(media_requests_total[5m]) > 0))) >= 20)) or on(model) (0 * media_ready)",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 1",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "8",
+            "summary": "API 错误率 (%) · warning {{ $labels.model }}",
+            "description": "API 错误率 (%) ≥ 1 警告，≥ 5 严重，持续 2m。 每个模型最近 5 分钟至少 20 个有效样本。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-api-error-critical",
+          "title": "API 错误率 (%) · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "((100 * rate(media_requests_total{status=\"error\"}[5m]) / on(model) clamp_min(sum by(model)(rate(media_requests_total[5m])),0.000001)) and on(model) (sum by(model) (((max_over_time(media_requests_total[5m]) - min_over_time(media_requests_total[5m])) unless (resets(media_requests_total[5m]) > 0))) >= 20)) or on(model) (0 * media_ready)",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 5",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "8",
+            "summary": "API 错误率 (%) · critical {{ $labels.model }}",
+            "description": "API 错误率 (%) ≥ 1 警告，≥ 5 严重，持续 2m。 每个模型最近 5 分钟至少 20 个有效样本。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-kv-warning",
+          "title": "KV 缓存占用比例 · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "vllm:kv_cache_usage_perc",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 0.8",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "17",
+            "summary": "KV 缓存占用比例 · warning {{ $labels.model }}",
+            "description": "KV 缓存占用比例 ≥ 0.8 警告，≥ 0.95 严重，持续 2m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-kv-critical",
+          "title": "KV 缓存占用比例 · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "vllm:kv_cache_usage_perc",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 0.95",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "17",
+            "summary": "KV 缓存占用比例 · critical {{ $labels.model }}",
+            "description": "KV 缓存占用比例 ≥ 0.8 警告，≥ 0.95 严重，持续 2m。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-rtf-warning",
+          "title": "加权 RTF · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "((rate(asr_processing_seconds_total[5m])/rate(asr_audio_seconds_total[5m])) and on(model) (((max_over_time(asr_recordings_total[5m]) - min_over_time(asr_recordings_total[5m])) unless (resets(asr_recordings_total[5m]) > 0)) >= 5)) or on(model) (0 * up{job=\"vllm\"})",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 0.5",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "7",
+            "summary": "加权 RTF · warning {{ $labels.model }}",
+            "description": "加权 RTF ≥ 0.5 警告，≥ 1 严重，持续 2m。 每个模型最近 5 分钟至少 5 个有效样本。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-rtf-critical",
+          "title": "加权 RTF · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "((rate(asr_processing_seconds_total[5m])/rate(asr_audio_seconds_total[5m])) and on(model) (((max_over_time(asr_recordings_total[5m]) - min_over_time(asr_recordings_total[5m])) unless (resets(asr_recordings_total[5m]) > 0)) >= 5)) or on(model) (0 * up{job=\"vllm\"})",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 1",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "7",
+            "summary": "加权 RTF · critical {{ $labels.model }}",
+            "description": "加权 RTF ≥ 0.5 警告，≥ 1 严重，持续 2m。 每个模型最近 5 分钟至少 5 个有效样本。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-ttft-warning",
+          "title": "平均 TTFT (秒) · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "((rate(vllm:time_to_first_token_seconds_sum[5m])/rate(vllm:time_to_first_token_seconds_count[5m])) and on(model) (((max_over_time(vllm:time_to_first_token_seconds_count[5m]) - min_over_time(vllm:time_to_first_token_seconds_count[5m])) unless (resets(vllm:time_to_first_token_seconds_count[5m]) > 0)) >= 10)) or on(model) (0 * up{job=\"vllm\"})",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 1",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "11",
+            "summary": "平均 TTFT (秒) · warning {{ $labels.model }}",
+            "description": "平均 TTFT (秒) ≥ 1 警告，≥ 3 严重，持续 2m。 每个模型最近 5 分钟至少 10 个有效样本。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-ttft-critical",
+          "title": "平均 TTFT (秒) · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "((rate(vllm:time_to_first_token_seconds_sum[5m])/rate(vllm:time_to_first_token_seconds_count[5m])) and on(model) (((max_over_time(vllm:time_to_first_token_seconds_count[5m]) - min_over_time(vllm:time_to_first_token_seconds_count[5m])) unless (resets(vllm:time_to_first_token_seconds_count[5m]) > 0)) >= 10)) or on(model) (0 * up{job=\"vllm\"})",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 3",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "11",
+            "summary": "平均 TTFT (秒) · critical {{ $labels.model }}",
+            "description": "平均 TTFT (秒) ≥ 1 警告，≥ 3 严重，持续 2m。 每个模型最近 5 分钟至少 10 个有效样本。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-tpot-warning",
+          "title": "平均 TPOT (秒) · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "((rate(vllm:request_time_per_output_token_seconds_sum[5m])/rate(vllm:request_time_per_output_token_seconds_count[5m])) and on(model) (((max_over_time(vllm:request_time_per_output_token_seconds_count[5m]) - min_over_time(vllm:request_time_per_output_token_seconds_count[5m])) unless (resets(vllm:request_time_per_output_token_seconds_count[5m]) > 0)) >= 10)) or on(model) (0 * up{job=\"vllm\"})",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 0.05",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "12",
+            "summary": "平均 TPOT (秒) · warning {{ $labels.model }}",
+            "description": "平均 TPOT (秒) ≥ 0.05 警告，≥ 0.1 严重，持续 2m。 每个模型最近 5 分钟至少 10 个有效样本。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-tpot-critical",
+          "title": "平均 TPOT (秒) · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "((rate(vllm:request_time_per_output_token_seconds_sum[5m])/rate(vllm:request_time_per_output_token_seconds_count[5m])) and on(model) (((max_over_time(vllm:request_time_per_output_token_seconds_count[5m]) - min_over_time(vllm:request_time_per_output_token_seconds_count[5m])) unless (resets(vllm:request_time_per_output_token_seconds_count[5m]) > 0)) >= 10)) or on(model) (0 * up{job=\"vllm\"})",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A >= 0.1",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "2m",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "12",
+            "summary": "平均 TPOT (秒) · critical {{ $labels.model }}",
+            "description": "平均 TPOT (秒) ≥ 0.05 警告，≥ 0.1 严重，持续 2m。 每个模型最近 5 分钟至少 10 个有效样本。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-offline-warning",
+          "title": "模型离线 · warning",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "min by(model) (media_ready) or label_replace(vector(0),\"model\",\"qwen\",\"\",\"\") or label_replace(vector(0),\"model\",\"whisper\",\"\",\"\") or label_replace(vector(0),\"model\",\"shot\",\"\",\"\")",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A < 1",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "15s",
+          "labels": {
+            "severity": "warning",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "5",
+            "summary": "模型离线 · warning {{ $labels.model }}",
+            "description": "模型持续离线 15s，检查对应进程和 API 采集端。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-offline-critical",
+          "title": "模型离线 · critical",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "min by(model) (media_ready) or label_replace(vector(0),\"model\",\"qwen\",\"\",\"\") or label_replace(vector(0),\"model\",\"whisper\",\"\",\"\") or label_replace(vector(0),\"model\",\"shot\",\"\",\"\")",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A < 1",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "OK",
+          "execErrState": "Error",
+          "for": "60s",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "media-live",
+            "__panelId__": "5",
+            "summary": "模型离线 · critical {{ $labels.model }}",
+            "description": "模型持续离线 60s，检查对应进程和 API 采集端。 | {{ $values.A.Value }}"
+          }
+        },
+        {
+          "uid": "media-scrape-down",
+          "title": "监控采集端不可达",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 600,
+                "to": 0
+              },
+              "datasourceUid": "media",
+              "model": {
+                "refId": "A",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "expr": "up{job=~\"media|vllm\"}",
+                "instant": true,
+                "range": false,
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "media"
+                }
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "refId": "B",
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "type": "math",
+                "expression": "$A < 1",
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                }
+              }
+            }
+          ],
+          "noDataState": "Alerting",
+          "execErrState": "Error",
+          "for": "60s",
+          "labels": {
+            "severity": "critical",
+            "service": "media-asr"
+          },
+          "annotations": {
+            "__dashboardUid__": "vllm-asr",
+            "__panelId__": "1",
+            "summary": "采集异常 {{ $labels.instance }}",
+            "description": "持续 60 秒无法抓取指标，检查采集端和 Prometheus。 | {{ $values.A.Value }}"
+          }
+        }
+      ]
+    }
+  ]
+}

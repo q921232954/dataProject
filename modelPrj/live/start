@@ -1,0 +1,11 @@
+#!/bin/bash
+set -eu
+umask 077
+cd /root/autodl-tmp/modelPrj
+source env.sh
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 VLLM_WORKER_MULTIPROC_METHOD=spawn OMP_NUM_THREADS=4 TOKENIZERS_PARALLELISM=false CUDA_VISIBLE_DEVICES=0 VLLM_USE_FLASHINFER_SAMPLER=0 VLLM_ENABLE_V1_MULTIPROCESSING=0 PYTHONPATH="$PWD"
+env=speech
+if [[ $1 == shot ]];then env=shot;fi
+export PATH="$PWD/envs/$env/bin:$PATH"
+if [[ $1 == api ]];then exec python -u live/api.py;fi
+exec python -u live/worker.py "$1"

@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+cd /root/autodl-tmp/modelPrj/live
+export PATH="/root/miniconda3/bin:$PATH"
+if ! supervisorctl -c "$PWD/super.conf" pid 2>/dev/null | grep -Eq '^[1-9][0-9]*$'; then
+ supervisord -c "$PWD/super.conf"
+ sleep 3
+fi
+supervisorctl -c "$PWD/super.conf" status || true
+echo 'Grafana: http://127.0.0.1:16008/d/media-live'
+echo "User: admin     Initial password: $(cat pass)"
+echo 'API: http://127.0.0.1:16006/v1'
+echo "Bearer token: $(cat key)"
+echo 'Keep this window open. Press Ctrl+C to disconnect.'
+exec sleep infinity

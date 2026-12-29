@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    type: prometheus
+    uid: media
+    url: http://127.0.0.1:19090
+    access: proxy
+    isDefault: true
+    jsonData:
+      timeInterval: 5s
