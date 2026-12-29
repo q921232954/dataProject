@@ -1,0 +1,4 @@
+# 默认仅安装帧阅 Web、演示数据工具和测试依赖。
+# GPU 任务使用独立的 requirements/{shot,asr,speech}.txt，见 README.md。
+-r requirements/review.txt
+-c requirements/locks/review.lock

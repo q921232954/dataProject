@@ -1,0 +1,9 @@
+# 帧阅、素材读写、演示数据生成和 TestClient 检查
+fastapi==0.136.3
+starlette==1.11.2
+uvicorn==0.58.0
+httpx2==2.18.2
+av==19.1.0
+numpy==2.4.6
+Pillow==13.0.0
+imageio-ffmpeg==0.8.2

@@ -1,0 +1,20 @@
+# 默认 Transformers 后端，Qwen3-ASR 和 Whisper 共用
+-r torch28.txt
+numpy==2.4.6
+transformers==4.57.6
+huggingface-hub==0.36.2
+accelerate==1.12.0
+qwen-asr==0.0.6
+qwen-omni-utils==0.0.9
+librosa==1.0.1
+scipy==1.18.1
+soundfile==0.14.0
+sox==1.5.0
+jaconv==0.5.0
+imageio-ffmpeg==0.8.2
+# 原实例快照缺少的 qwen-asr、qwen-omni-utils 和 dyNET38 依赖
+av==19.1.0
+Flask
+gradio
+pytz
+Cython

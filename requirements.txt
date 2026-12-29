@@ -1,0 +1,5 @@
+# Python 3.12 · 帧阅 Web、演示工具和测试。GPU 环境分开安装。
+# 分镜    modelPrj/requirements/shot.txt
+# 转写    modelPrj/requirements/asr.txt
+# 采集与 vLLM 服务    modelPrj/requirements/speech.txt
+-r modelPrj/requirements.txt

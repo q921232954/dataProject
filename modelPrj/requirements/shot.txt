@@ -1,0 +1,9 @@
+# OmniShotCut 源码由 setup_omnishotcut.sh 准备
+-r torch28.txt
+numpy==2.3.2
+opencv-python-headless==5.1.0.95
+ffmpeg-python==0.2.0
+imageio-ffmpeg==0.8.2
+huggingface-hub==2.8.0
+packaging==23.2
+einops==0.8.2

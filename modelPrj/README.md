@@ -1,5 +1,31 @@
 # AutoDL 三模型分阶段推理
 
+## Python 依赖
+
+以下命令在新部署的 `modelPrj/` 目录执行，使用 Linux x86_64、Python 3.12 和 `venv`。按需选择，脚本只准备依赖，不下载权重或运行模型。
+
+| 用途 | Python 依赖 | 安装命令 | 虚拟环境 |
+| --- | --- | --- | --- |
+| 帧阅、演示数据、CPU 测试 | [review.txt](requirements/review.txt) | `bash setup_deps.sh review` | `envs/speech` |
+| OmniShotCut 分镜 | [shot.txt](requirements/shot.txt) | `bash setup_deps.sh shot` | `envs/shot` |
+| 默认 Qwen3-ASR、Whisper 转写 | [asr.txt](requirements/asr.txt) | `bash setup_deps.sh asr` | `envs/asr` |
+| 采集分类、帧阅、vLLM、live | [speech.txt](requirements/speech.txt) | `bash setup_deps.sh speech` | `envs/speech` |
+
+- 只用帧阅可选 `review`。完整部署依次安装 `shot`、`asr`、`speech`。`speech` 已包含 `review`，开启分镜采集还需要 `shot`。
+- `shot` 和 `asr` 用 PyTorch 2.8 / CUDA 12.8，各自依赖不同版本的 Hugging Face Hub。`speech` 用 PyTorch 2.11 / CUDA 13.0。GPU 功能需要对应的 NVIDIA 驱动和单独准备的权重。
+- 脚本使用 [锁定版本](requirements/locks/) 安装并执行 `pip check`，只管理自己创建的环境。只需 Python 包时，可在独立环境中执行 `python -m pip install -r requirements.txt` 安装帧阅，其他环境按表选择，例如 `python -m pip install -r requirements/asr.txt -c requirements/locks/asr.lock`。
+- `setup_deps.sh` 还会把 `imageio-ffmpeg` 提供的程序链接到 `bin/ffmpeg`。分镜安装需要 Git，脚本通过 `setup_omnishotcut.sh` 获取源码并将其加入分镜环境的 Python 搜索路径。仅用 pip 安装时需自行准备这两项。
+- 实例上的启动脚本还会用到 Bash、curl 和 util-linux。语音工具可能需要系统 SoX。使用 live 时把 `envs/speech/bin` 加入 PATH，并单独配置 Prometheus 和 Grafana。
+
+`metadata/requirements-*.txt` 保留原实例的环境快照，其中部分包来自基础镜像。新安装使用上表的清单。维护依赖时在本目录用以下命令更新对应的锁文件。
+
+```bash
+profile=review  # 或 shot、asr、speech
+uv pip compile "requirements/$profile.txt" --python-version 3.12 \
+  --python-platform x86_64-manylinux_2_35 --no-annotate --no-header \
+  -o "requirements/locks/$profile.lock"
+```
+
 ## 在实例终端运行
 
 ```bash
